@@ -1,0 +1,35 @@
+# Revon deploy manifest — the single source of truth for what gets symlinked.
+#
+# TAB-separated columns:
+#   repo_path   path relative to the repo root (base name for variant files)
+#   dest        destination relative to $HOME
+#   mode        static | variant
+#   reload      optional app id reloaded after a switch (see scripts/switch.sh)
+#
+# mode=static   -> $HOME/dest  ->  <repo>/<repo_path>
+# mode=variant  -> $HOME/dest  ->  <repo>/<repo_path>.<dark|light>
+#
+# One line per installed file. Uncomment as each app config is hand-written.
+#
+# --- ghostty ---
+#apps/ghostty/config	.config/ghostty/config	static
+#apps/ghostty/editor	.config/ghostty/editor	static
+#apps/ghostty/colors	.config/ghostty/colors	variant	ghostty
+#
+# --- tmux ---
+#apps/tmux/tmux.conf	.config/tmux/.tmux.conf	static
+#apps/tmux/theme.conf	.config/tmux/theme.conf	variant	tmux
+#
+# --- nvim ---
+#apps/nvim/editor.lua	.config/nvim/lua/config/editor.lua	static
+#apps/nvim/theme.lua	.config/nvim/lua/config/theme.lua	variant	nvim
+#
+# --- shell / prompts ---
+#apps/starship/starship.toml	.config/starship.toml	variant
+#apps/fzf/colors	.config/fzf/colors	variant
+#apps/eza/theme.yml	.config/eza/theme.yml	variant
+#
+# --- git / bat / btop ---
+#apps/delta/delta.gitconfig	.gitconfig.delta	variant
+#apps/bat/theme.tmTheme	.config/bat/themes/theme.tmTheme	variant
+#apps/lazygit/config.yml	Library/Application Support/lazygit/config.yml	variant
