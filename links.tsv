@@ -33,3 +33,6 @@
 #apps/delta/delta.gitconfig	.gitconfig.delta	variant
 #apps/bat/theme.tmTheme	.config/bat/themes/theme.tmTheme	variant
 #apps/lazygit/config.yml	Library/Application Support/lazygit/config.yml	variant
+#
+# --- vscode (theme extension; switched via workbench.colorTheme settings) ---
+apps/vscode	.vscode/extensions/revon-theme	static
