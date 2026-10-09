@@ -1,0 +1,24 @@
+# Revon Light — Ghostty palette
+# Source of truth: ~/Projects/revon_theme/palettes/revon-light.toml
+background = #f5f6f8
+foreground = #1a1d24
+cursor-color = #0062b4
+selection-background = #d8e0f0
+selection-foreground = #1a1d24
+
+palette = 0=#1a1d24
+palette = 1=#d3072c
+palette = 2=#007f3d
+palette = 3=#936400
+palette = 4=#0062b4
+palette = 5=#b9007a
+palette = 6=#007c7f
+palette = 7=#8a94a6
+palette = 8=#8a94a6
+palette = 9=#d3072c
+palette = 10=#007f3d
+palette = 11=#936400
+palette = 12=#0062b4
+palette = 13=#b9007a
+palette = 14=#007c7f
+palette = 15=#0f1115

@@ -1,0 +1,24 @@
+# Revon Dark — Ghostty palette
+# Source of truth: ~/Projects/revon_theme/palettes/revon-dark.toml
+background = #16181d
+foreground = #e1e4ea
+cursor-color = #5fa2ff
+selection-background = #343d4f
+selection-foreground = #e1e4ea
+
+palette = 0=#2d333f
+palette = 1=#ff676d
+palette = 2=#6bc681
+palette = 3=#e6ae2e
+palette = 4=#5fa2ff
+palette = 5=#f15cbb
+palette = 6=#2dc4c3
+palette = 7=#9da8bd
+palette = 8=#828ea3
+palette = 9=#ff676d
+palette = 10=#6bc681
+palette = 11=#e6ae2e
+palette = 12=#5fa2ff
+palette = 13=#f15cbb
+palette = 14=#2dc4c3
+palette = 15=#ffffff

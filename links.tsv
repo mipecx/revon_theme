@@ -14,7 +14,7 @@
 # --- ghostty ---
 #apps/ghostty/config	.config/ghostty/config	static
 #apps/ghostty/editor	.config/ghostty/editor	static
-#apps/ghostty/colors	.config/ghostty/colors	variant	ghostty
+apps/ghostty/colors	.config/ghostty/colors	variant	ghostty
 #
 # --- tmux ---
 #apps/tmux/tmux.conf	.config/tmux/.tmux.conf	static
