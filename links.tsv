@@ -17,23 +17,35 @@
 apps/ghostty/colors	.config/ghostty/colors	variant	ghostty
 #
 # --- tmux ---
-#apps/tmux/tmux.conf	.config/tmux/.tmux.conf	static
-#apps/tmux/theme.conf	.config/tmux/theme.conf	variant	tmux
+apps/tmux/tmux.conf	.config/tmux/.tmux.conf	static
+apps/tmux/theme.conf	.config/tmux/theme.conf	variant	tmux
 #
 # --- nvim ---
-#apps/nvim/editor.lua	.config/nvim/lua/config/editor.lua	static
-#apps/nvim/theme.lua	.config/nvim/lua/config/theme.lua	variant	nvim
+apps/nvim/editor.lua	.config/nvim/lua/config/editor.lua	static
+apps/nvim/theme.lua	.config/nvim/lua/config/theme.lua	variant	nvim
+apps/nvim/revon-theme.lua	.config/nvim/lua/onedarkpro/themes/revon.lua	static
+apps/nvim/revon.lua	.config/nvim/colors/revon.lua	static
 #
 # --- shell / prompts ---
-#apps/starship/starship.toml	.config/starship.toml	variant
-#apps/fzf/colors	.config/fzf/colors	variant
-#apps/eza/theme.yml	.config/eza/theme.yml	variant
+apps/starship/starship.toml	.config/starship.toml	variant
+apps/fzf/colors	.config/fzf/colors	variant
+apps/eza/theme.yml	.config/eza/theme.yml	variant
+#
+# --- opencode (theme carries dark/light variants; opencode picks by terminal) ---
+apps/opencode/tui.json	.config/opencode/tui.json	static
+apps/opencode/themes/revon.json	.config/opencode/themes/revon.json	static
 #
 # --- git / bat / btop ---
-#apps/delta/delta.gitconfig	.gitconfig.delta	variant
-#apps/bat/theme.tmTheme	.config/bat/themes/theme.tmTheme	variant
-#apps/lazygit/config.yml	Library/Application Support/lazygit/config.yml	variant
+apps/delta/delta.gitconfig	.gitconfig.delta	variant
+apps/bat/config	.config/bat/config	static
+apps/bat/theme.tmTheme	.config/bat/themes/theme.tmTheme	variant
+apps/btop/theme.theme	.config/btop/themes/theme.theme	variant
+apps/lazygit/config.yml	Library/Application Support/lazygit/config.yml	variant
 #
 # --- vscode (theme extension; switched via workbench.colorTheme settings) ---
 # dest folder must match <publisher>.<name>-<version> from apps/vscode/package.json
 apps/vscode	.vscode/extensions/mipecx.revon-theme-0.1.0	static
+#
+# --- obsidian (one theme file; dark/light follow the system, no snippets) ---
+# Dest lives inside the vault folder (spaces are fine — the manifest is TAB-separated).
+apps/obsidian/Revon	Documents/Obsidian vaults/Main vault/.obsidian/themes/Revon	static

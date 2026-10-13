@@ -1,0 +1,248 @@
+-- Revon Light — nvim theme profile (variant: light)
+-- Source of truth: ~/Projects/revon_theme/palettes/revon-light.toml
+--
+-- Returns a table consumed by lua/plugins/onedarkpro.lua:
+--   base       — onedarkpro base palette (for derived groups: floats, menus, ...)
+--   colors     — Revon base colors that override the palette
+--   highlights — group overrides where the Revon mapping differs from the default
+--   lualine    — statusline colors
+--
+-- Mapping: name/keyword -> red, control flow -> purple, function -> blue,
+-- type -> yellow, number/constant/operator -> orange, string -> green,
+-- escape/regexp -> cyan, text -> fg_main, params/properties -> fg_bright,
+-- comment/line-number -> fg_muted.
+
+local C = {
+  bg_main      = "#f5f6f8",
+  bg_dark      = "#e4e7ec",
+  bg_surface   = "#eef0f4",
+  bg_highlight = "#e0e4ec",
+  fg_muted     = "#8a94a6",
+  fg_subtle    = "#5c6475",
+  fg_main      = "#1a1d24",
+  fg_bright    = "#0f1115",
+  red          = "#d3072c",
+  orange       = "#c94a00",
+  yellow       = "#936400",
+  green        = "#007f3d",
+  cyan         = "#007c7f",
+  blue         = "#0062b4",
+  purple       = "#7631c0",
+  magenta      = "#b9007a",
+  selection    = "#d8e0f0",
+  border       = "#d0d5e0",
+}
+
+return {
+  base = "onelight",
+  colors = {
+    bg = C.bg_main,
+    fg = C.fg_main,
+    black = C.bg_dark,
+    white = C.fg_main,
+    red = C.red,
+    orange = C.orange,
+    yellow = C.yellow,
+    green = C.green,
+    cyan = C.cyan,
+    blue = C.blue,
+    purple = C.purple,
+    gray = C.fg_subtle,
+    comment = C.fg_muted,
+    selection = C.selection,
+    line_number = C.fg_muted,
+    highlight = C.bg_surface,
+    cursorline = C.bg_surface,
+    float_bg = C.bg_surface,
+    bg_statusline = C.bg_dark,
+    fold = C.bg_surface,
+    indentline = C.border,
+    fg_gutter = C.fg_muted,
+    git_add = C.green,
+    git_change = C.yellow,
+    git_delete = C.red,
+    diff_add = C.green,
+    diff_change = C.yellow,
+    diff_delete = C.red,
+    virtual_text_error = C.red,
+    virtual_text_warning = C.yellow,
+    virtual_text_information = C.blue,
+    virtual_text_hint = C.cyan,
+  },
+  highlights = {
+    -- Комментарии — курсив
+    ["Comment"] = { fg = C.fg_muted, italic = true },
+    ["@comment"] = { fg = C.fg_muted, italic = true },
+    ["@comment.documentation"] = { fg = C.fg_muted, italic = true },
+    ["@comment.error"] = { fg = C.red, italic = true },
+    ["@comment.warning"] = { fg = C.yellow, italic = true },
+    ["@comment.todo"] = { fg = C.blue, italic = true },
+    ["@comment.note"] = { fg = C.cyan, italic = true },
+    ["@punctuation.definition.comment"] = { fg = C.fg_muted, italic = true },
+
+    -- Ключевые слова / декларации -> red
+    ["@keyword"] = { fg = C.red },
+    ["@keyword.function"] = { fg = C.red },
+    ["@keyword.import"] = { fg = C.red },
+    ["@keyword.storage"] = { fg = C.red },
+    ["@storageclass"] = { fg = C.red },
+    ["@type.qualifier"] = { fg = C.red },
+    ["@keyword.directive"] = { fg = C.red },
+    ["@keyword.directive.define"] = { fg = C.red },
+    ["@keyword.javascript"] = { fg = C.red },
+    ["@keyword.lua"] = { fg = C.red },
+    ["@keyword.function.lua"] = { fg = C.red },
+    ["@keyword.function.python"] = { fg = C.red },
+    ["Keyword"] = { fg = C.red },
+    ["Statement"] = { fg = C.red },
+    ["StorageClass"] = { fg = C.red },
+
+    -- Управляющие конструкции -> purple
+    ["@keyword.conditional"] = { fg = C.purple },
+    ["@keyword.return"] = { fg = C.purple },
+    ["@keyword.return.javascript"] = { fg = C.purple },
+    ["@keyword.exception"] = { fg = C.purple },
+    ["@keyword.coroutine"] = { fg = C.purple },
+    ["@keyword.debug"] = { fg = C.purple },
+    ["@conditional"] = { fg = C.purple },
+    ["@repeat"] = { fg = C.purple },
+    ["@exception"] = { fg = C.purple },
+    ["Conditional"] = { fg = C.purple },
+    ["Repeat"] = { fg = C.purple },
+
+    -- Операторы -> orange
+    ["@keyword.operator"] = { fg = C.orange },
+    ["@keyword.operator.lua"] = { fg = C.orange },
+    ["@operator"] = { fg = C.orange },
+    ["Operator"] = { fg = C.orange },
+
+    -- Функции -> blue
+    ["@function"] = { fg = C.blue },
+    ["@function.call"] = { fg = C.blue },
+    ["@function.builtin"] = { fg = C.blue },
+    ["@function.macro"] = { fg = C.blue },
+    ["@function.method"] = { fg = C.blue },
+    ["@function.method.call"] = { fg = C.blue },
+    ["Function"] = { fg = C.blue },
+
+    -- Типы -> yellow
+    ["@type"] = { fg = C.yellow },
+    ["@type.builtin"] = { fg = C.yellow },
+    ["@type.definition"] = { fg = C.yellow },
+    ["@constructor"] = { fg = C.yellow },
+    ["Type"] = { fg = C.yellow },
+
+    -- Строки -> green; escape/regexp -> cyan
+    ["@string"] = { fg = C.green },
+    ["@string.regexp"] = { fg = C.cyan },
+    ["@string.escape"] = { fg = C.cyan },
+    ["@string.special"] = { fg = C.cyan },
+    ["@string.special.symbol"] = { fg = C.green },
+    ["String"] = { fg = C.green },
+
+    -- Числа / константы / булевы -> orange
+    ["@number"] = { fg = C.orange },
+    ["@number.float"] = { fg = C.orange },
+    ["@boolean"] = { fg = C.orange },
+    ["Number"] = { fg = C.orange },
+    ["Boolean"] = { fg = C.orange },
+    ["@constant"] = { fg = C.orange },
+    ["@constant.builtin"] = { fg = C.orange },
+    ["@constant.go"] = { fg = C.orange },
+    ["Constant"] = { fg = C.orange },
+
+    -- colorcolumn: заливка = фон; тонкую линию рисует virt-column
+    ["ColorColumn"] = { bg = C.bg_main },
+    ["VirtColumn"] = { fg = C.fg_muted },
+
+    -- Переменные -> fg_main; параметры/свойства/поля -> fg_bright
+    ["@variable"] = { fg = C.fg_main },
+    ["@variable.builtin"] = { fg = C.fg_main },
+    ["@variable.member"] = { fg = C.fg_bright },
+    ["Identifier"] = { fg = C.fg_main },
+    ["@variable.parameter"] = { fg = C.fg_bright },
+    ["@parameter"] = { fg = C.fg_bright },
+    ["@property"] = { fg = C.fg_bright },
+    ["@field"] = { fg = C.fg_bright },
+    ["@label"] = { fg = C.fg_bright },
+    -- Языко-специфичные варианты onedarkpro (переопределяем явно)
+    ["@variable.go"] = { fg = C.fg_main },
+    ["@variable.javascript"] = { fg = C.fg_main },
+    ["@variable.typescript"] = { fg = C.fg_main },
+    ["@variable.rust"] = { fg = C.fg_main },
+    ["@variable.parameter.c"] = { fg = C.fg_bright },
+    ["@field.go"] = { fg = C.fg_bright },
+    ["@field.rust"] = { fg = C.fg_bright },
+    ["@field.yaml"] = { fg = C.fg_bright },
+    ["@property.go"] = { fg = C.fg_bright },
+    ["@parameter.go"] = { fg = C.fg_bright },
+    ["@parameter.tsx"] = { fg = C.fg_bright },
+    ["@parameter.typescript"] = { fg = C.fg_bright },
+    ["@label.c"] = { fg = C.fg_bright },
+    ["@label.json"] = { fg = C.fg_bright },
+    ["@label.ruby"] = { fg = C.fg_bright },
+    ["@lsp.type.generic.rust"] = { fg = C.fg_main },
+    ["@odp.variable.scss"] = { fg = C.fg_main },
+
+    -- Go-специфичные группы
+    ["@function.builtin.go"] = { fg = C.blue },
+    ["@function.call.go"] = { fg = C.blue },
+    ["@method.call.go"] = { fg = C.blue },
+    ["@operator.go"] = { fg = C.orange },
+    ["@type.builtin.go"] = { fg = C.yellow },
+    ["@module.go"] = { fg = C.yellow },
+    ["@type.go"] = { fg = C.yellow },
+
+    -- Пунктуация -> fg_muted
+    ["@punctuation"] = { fg = C.fg_muted },
+    ["@punctuation.bracket"] = { fg = C.fg_muted },
+    ["@punctuation.delimiter"] = { fg = C.fg_muted },
+    ["@punctuation.special"] = { fg = C.fg_muted },
+
+    -- Парные скобки (rainbow-delimiters.nvim)
+    ["RainbowDelimiter1"] = { fg = C.blue },
+    ["RainbowDelimiter2"] = { fg = C.green },
+    ["RainbowDelimiter3"] = { fg = C.red },
+    ["RainbowDelimiter4"] = { fg = C.yellow },
+    ["RainbowDelimiter5"] = { fg = C.cyan },
+    ["RainbowDelimiter6"] = { fg = C.purple },
+
+    -- Модули / namespace / атрибуты / теги
+    ["@namespace"] = { fg = C.yellow },
+    ["@module"] = { fg = C.yellow },
+    ["@attribute"] = { fg = C.yellow },
+    ["@decorator"] = { fg = C.purple },
+    ["@tag"] = { fg = C.red },
+    ["@tag.attribute"] = { fg = C.yellow },
+    ["@tag.delimiter"] = { fg = C.fg_muted },
+
+    -- Разметка (markdown и т.п.)
+    ["@markup.heading"] = { fg = C.blue, bold = true },
+    ["@markup.heading.1.markdown"] = { fg = C.blue, bold = true },
+    ["@markup.heading.2.markdown"] = { fg = C.blue, bold = true },
+    ["@text.title.markdown"] = { fg = C.blue, bold = true },
+    ["@markup.strong"] = { fg = C.fg_bright, bold = true },
+    ["@markup.italic"] = { italic = true },
+    ["@markup.link"] = { fg = C.cyan, underline = true },
+    ["@markup.link.url"] = { fg = C.cyan, underline = true },
+    ["@markup.raw"] = { fg = C.green },
+    ["@markup.quote"] = { fg = C.fg_muted, italic = true },
+    ["@error"] = { fg = C.red },
+  },
+  lualine = {
+    normal = {
+      a = { fg = C.bg_main, bg = C.blue, gui = "bold" },
+      b = { fg = C.fg_main, bg = C.bg_surface },
+      c = { fg = C.fg_muted, bg = C.bg_dark },
+    },
+    insert = { a = { fg = C.bg_main, bg = C.green, gui = "bold" } },
+    visual = { a = { fg = C.bg_main, bg = C.purple, gui = "bold" } },
+    replace = { a = { fg = C.bg_main, bg = C.red, gui = "bold" } },
+    command = { a = { fg = C.bg_main, bg = C.yellow, gui = "bold" } },
+    inactive = {
+      a = { fg = C.fg_muted, bg = C.bg_dark },
+      b = { fg = C.fg_muted, bg = C.bg_dark },
+      c = { fg = C.fg_muted, bg = C.bg_dark },
+    },
+  },
+}
